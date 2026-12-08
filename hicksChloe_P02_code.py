@@ -14,6 +14,7 @@ class MeshCreation():
         self.obj_name_list = []
         self.obj_combined_name = ""
         self.attr_combined_name = ""
+        self.curve = cmds.ls(sl=True)
 
     # Mesh manipulation functions: functions directly creating or interacting
     # with the mesh
@@ -77,24 +78,15 @@ class MeshCreation():
         cmds.delete(self.obj_combined_name, ch=True)
         cmds.makeIdentity(apply=True, t=1, r=1, s=1)
         cmds.scale(7, y=True)
-        # cmds.rotate(90, z=True)
+        cmds.rotate(90, z=True)
         cmds.makeIdentity(apply=True, t=1, r=1, s=1)
         cmds.delete(self.obj_combined_name, ch=True)
 
     def deform_to_curve(self):
         """Apply cylinders to selected curvewarp"""
-        # Select combined mesh and rotate 90 degrees on z axis, clean, then
-        # curve, apply curvewarp deformer, then accesss curve warp alignment
-        # attribute and set it to Z, last make keep length attribute false
-
-        # cmds.select(self.combined_name)
-        # cmds.rotate(0, 0, 90, self.combined_name)
-        # cmds.makeIdentity(apply=True, t=1, r=1, s=1)
-        # cmds.delete(self.combined_name, ch=True)
-        # curve_warp = cmds.deformer(type="curveWarp")
-        # cmds.setAttr(curve_warp.alignment, X)
-        # cmds.setAttr(curve_warp.keep_length, false)
-        pass
+        cmds.select(self.obj_combined_name, self.curve[0])
+        curve_warp = cmds.createCurveWarp(self.obj_combined_name, self.curve)
+        cmds.setAttr(f"{curve_warp}.keepLength", 0)
 
     # Utility Functions: Functions that assist other functions to keep code
     # short.
@@ -120,7 +112,10 @@ class UICreation():
 
 def main():
     # Runs the classes and makes an instance
-    pass
+    mesh = MeshCreation()
+    mesh.create_cylinders()
+    mesh.combine_cylinders()
+    mesh.deform_to_curve()
 
 
 if __name__ == "__main__":
