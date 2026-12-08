@@ -1,4 +1,16 @@
 import maya.cmds as cmds
+import PySide6 as QtWidgets
+import PySide6 as QtCore
+import PySide6 as QtGui
+from shiboken6 import wrapInstance
+from maya import OpenMayaUI as omui
+from PySide6.QtWidgets import QWidget, QHBoxLayout, QFormLayout
+from PySide6.QtWidgets import QDialog, QVBoxLayout, QLineEdit, QPushButton
+
+def get_maya_main_win():
+    """Return the Maya main window widget"""
+    main_window = omui.MQtUtil.mainWindow()
+    return wrapInstance(int(main_window), QWidget)
 
 
 # Add cylinder count, twist degree, and curve parameters
@@ -6,7 +18,6 @@ class MeshCreation():
 
     def __init__(self, count=5):
         # Instance variables from parameters:
-        # cylinder count, twist degree (start angle attribute), curve
         self.cylinder_count = count
         # Class instance variables
         self.cylinder_list = []
@@ -104,19 +115,54 @@ class MeshCreation():
         return final_name
 
 
-class UICreation():
+class UICreation(QDialog):
 
     def __init__(self):
-        pass
+        super(UICreation, self).__init__(parent=get_maya_main_win())
+        self.setWindowTitle("Create a cable")
+        self.resize(500, 500)
+        self._define_widgets()
+        self._connect_signals()
+        self._create_layout()
+
+
+    def _define_widgets(self):
+        self.cylinder_num_edit = QLineEdit("5")
+        self.create_btn = QPushButton("Create")
+        self.cylinder_num_edit.setInputMask("9")
+        self._handle_input()
+
+    def _connect_signals(self):
+        self.cylinder_num_edit.editingFinished.connect(self._handle_input)
+        self.create_btn.clicked.connect(lambda: self._create_cables(self.cylinder_num_input))
+
+    def _handle_input(self):
+        """Converts input text to number"""
+        self.cylinder_num_input = int(self.cylinder_num_edit.text())
+
+    def _create_layout(self):
+        self.main_layout = QFormLayout()
+        self.main_layout.addRow("Number of Wires, 1-5:",
+                                self._create_row_layout(field=self.cylinder_num_edit))
+        self.main_layout.addWidget(self.create_btn)
+        self.setLayout(self.main_layout)
+
+    def _create_row_layout(self, field):
+        """Create row layout for editable parameters"""
+        row = QHBoxLayout()
+        row.addWidget(field)
+        return row
+
+    def _create_cables(self, cyl_num):
+        mesh = MeshCreation(count=cyl_num)
+        mesh.create_cylinders()
+        mesh.combine_cylinders()
+        mesh.deform_to_curve()
 
 
 def main():
     # Runs the classes and makes an instance
-    mesh = MeshCreation()
-    mesh.create_cylinders()
-    mesh.combine_cylinders()
-    mesh.deform_to_curve()
-
+    pass
 
 if __name__ == "__main__":
     main()
