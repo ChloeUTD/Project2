@@ -136,7 +136,7 @@ class UICreation(QDialog):
 
     def _create_layout(self):
         self.main_layout = QFormLayout()
-        self.main_layout.addRow("Number of Wires, 1-5:",
+        self.main_layout.addRow("Number of Wires, 2-5:",
                                 self._create_row_layout(field=self.cylinder_num_edit))
         self.main_layout.addWidget(self.create_btn)
         self.setLayout(self.main_layout)
@@ -162,7 +162,7 @@ class UICreation(QDialog):
 
     def _create_cables(self, cyl_num):
         if self.has_curve_selected():
-            if cyl_num > 0 and cyl_num < 6:
+            if cyl_num > 1 and cyl_num < 6:
                 mesh = MeshCreation(count=cyl_num)
                 mesh.create_cylinders()
                 mesh.combine_cylinders()
