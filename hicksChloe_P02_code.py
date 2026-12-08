@@ -35,7 +35,7 @@ class MeshCreation():
         # function variables:
         current_index = 0
         subdivision_value = 40
-
+        print(self.cylinder_count)
         for i in range(self.cylinder_count):
             new_cylinder = cmds.polyCylinder()[0]
             attr_current_name = self.get_name(node=True)
@@ -115,6 +115,8 @@ class MeshCreation():
         return final_name
 
 
+
+
 class UICreation(QDialog):
 
     def __init__(self):
@@ -153,11 +155,30 @@ class UICreation(QDialog):
         row.addWidget(field)
         return row
 
+    def has_curve_selected(self):
+        curve_selected = False
+        selection = cmds.ls(selection=True)
+        if not selection:
+            return False
+
+        current_selection = cmds.listRelatives(selection, shapes=True, fullPath=True) or []
+        curves = cmds.ls(current_selection, type="nurbsCurve")
+        if curves:
+            curve_selected = True
+
+        return curve_selected
+
     def _create_cables(self, cyl_num):
-        mesh = MeshCreation(count=cyl_num)
-        mesh.create_cylinders()
-        mesh.combine_cylinders()
-        mesh.deform_to_curve()
+        if self.has_curve_selected():
+            if cyl_num > 0 and cyl_num < 6:
+                mesh = MeshCreation(count=cyl_num)
+                mesh.create_cylinders()
+                mesh.combine_cylinders()
+                mesh.deform_to_curve()
+            else:
+                print("Please enter a number from 1 - 5")
+        else:
+            print("Please select a curve")
 
 
 def main():
