@@ -46,35 +46,30 @@ class MeshCreation():
                 case 0:
                     cmds.setAttr(f"{attr_current_name}.subdivisionsHeight",
                                  subdivision_value)
-                    # cmds.delete(obj_current_name, ch=True)
                     cmds.makeIdentity(apply=True, t=1, r=1, s=1)
                     self.cylinder_list.append(new_cylinder)
                 case 1:
                     cmds.setAttr(f"{attr_current_name}.subdivisionsHeight",
                                  subdivision_value)
                     cmds.move(2, x=True)
-                    # cmds.delete(obj_current_name, ch=True)
                     cmds.makeIdentity(apply=True, t=1, r=1, s=1)
                     self.cylinder_list.append(new_cylinder)
                 case 2:
                     cmds.setAttr(f"{attr_current_name}.subdivisionsHeight",
                                  subdivision_value)
                     cmds.move(2, z=True)
-                    # cmds.delete(obj_current_name, ch=True)
                     cmds.makeIdentity(apply=True, t=1, r=1, s=1)
                     self.cylinder_list.append(new_cylinder)
                 case 3:
                     cmds.setAttr(f"{attr_current_name}.subdivisionsHeight",
                                  subdivision_value)
                     cmds.move(-2, x=True)
-                    # cmds.delete(obj_current_name, ch=True)
                     cmds.makeIdentity(apply=True, t=1, r=1, s=1)
                     self.cylinder_list.append(new_cylinder)
                 case 4:
                     cmds.setAttr(f"{attr_current_name}.subdivisionsHeight",
                                  subdivision_value)
                     cmds.move(-2, z=True)
-                    # cmds.delete(obj_current_name, ch=True)
                     cmds.makeIdentity(apply=True, t=1, r=1, s=1)
                     self.cylinder_list.append(new_cylinder)
             current_index += 1
@@ -115,8 +110,6 @@ class MeshCreation():
         return final_name
 
 
-
-
 class UICreation(QDialog):
 
     def __init__(self):
@@ -126,7 +119,6 @@ class UICreation(QDialog):
         self._define_widgets()
         self._connect_signals()
         self._create_layout()
-
 
     def _define_widgets(self):
         self.cylinder_num_edit = QLineEdit("5")
@@ -183,7 +175,9 @@ class UICreation(QDialog):
 
 def main():
     # Runs the classes and makes an instance
-    pass
+    new_gui = UICreation()
+    new_gui.show()
+
 
 if __name__ == "__main__":
     main()
